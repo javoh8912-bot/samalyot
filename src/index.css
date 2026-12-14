@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy-950: #050c16;
+    --navy-900: #091526;
+    --navy-800: #10213a;
+    --navy-700: #1a3254;
+    --accent-orange: #ff6a1a;
+    --accent-amber: #ff9d2e;
+    --hud-green: #42f59b;
+    --hud-cyan: #38d9ff;
+    --hud-red: #ff3b4e;
+    --font-display: 'Rajdhani', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-display);
+    background: var(--navy-950);
+    color: #e6eef8;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-hud {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Military-tech glass panels with crisp chamfered accents */
+.tac-panel {
+  background: linear-gradient(155deg, rgba(10, 22, 40, 0.88) 0%, rgba(5, 13, 24, 0.92) 100%);
+  border: 1px solid rgba(120, 175, 235, 0.22);
+  box-shadow:
+    0 12px 38px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.tac-panel-soft {
+  background: rgba(8, 18, 33, 0.72);
+  border: 1px solid rgba(120, 175, 235, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tac-btn-primary {
+  background: linear-gradient(135deg, #ff7a22 0%, #e04d00 100%);
+  border: 1px solid rgba(255, 196, 138, 0.55);
+  box-shadow:
+    0 6px 24px rgba(255, 106, 26, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #fff;
+  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+}
+.tac-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(255, 106, 26, 0.5);
+}
+.tac-btn-primary:active:not(:disabled) {
+  transform: translateY(0px) scale(0.98);
+}
+.tac-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tac-btn-secondary {
+  background: linear-gradient(180deg, rgba(20, 41, 70, 0.85) 0%, rgba(11, 24, 43, 0.9) 100%);
+  border: 1px solid rgba(120, 175, 235, 0.3);
+  color: #dce9f9;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+.tac-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(255, 132, 56, 0.75);
+  background: linear-gradient(180deg, rgba(30, 58, 96, 0.9) 0%, rgba(15, 31, 56, 0.95) 100%);
+}
+.tac-btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.clip-chamfer {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.clip-chamfer-sm {
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+/* Subtle scanline & vignette overlay for HUD readability */
+.hud-vignette {
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(2, 8, 18, 0.42) 100%);
+  pointer-events: none;
+}
+
+@keyframes pulse-warn {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(1.03); }
+}
+.animate-warn {
+  animation: pulse-warn 0.42s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-in-up 260ms ease-out forwards;
+}
+
+@keyframes star-pop {
+  0% { transform: scale(0.2) rotate(-25deg); opacity: 0; }
+  65% { transform: scale(1.22) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.animate-star-pop {
+  animation: star-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+
+/* Clean custom scrollbars */
+.tac-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tac-scroll::-webkit-scrollbar-track {
+  background: rgba(6, 14, 26, 0.5);
+}
+.tac-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 106, 26, 0.55);
+  border-radius: 3px;
+}
+.tac-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 130, 56, 0.85);
+}
+
+.safe-top {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.safe-x {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.touch-none-all {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
